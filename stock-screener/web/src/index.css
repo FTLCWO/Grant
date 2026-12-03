@@ -1,0 +1,50 @@
+@import "@fontsource/libre-franklin/400.css";
+@import "@fontsource/libre-franklin/600.css";
+@import "@fontsource/libre-franklin/700.css";
+@import "@fontsource/libre-franklin/800.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Libre Franklin", system-ui, sans-serif;
+  --color-paper: #ffe3dc;
+  --color-paper-2: #fff1ec;     /* raised surface: cards, sticky bar */
+  --color-rule: #e6c3b9;        /* hairlines */
+  --color-ink: #1a1817;
+  --color-ink-2: #66605c;       /* secondary text */
+  --color-teal: #0d7680;        /* upside marks */
+  --color-teal-ink: #0b6870;    /* upside text (AA on paper) */
+  --color-claret: #990f3d;      /* risk */
+  --color-r1: #0d7680;          /* rating ramp: strong buy -> strong sell */
+  --color-r2: #5fa8ae;
+  --color-r3: #a39a92;
+  --color-r4: #d0758f;
+  --color-r5: #990f3d;
+}
+
+.dark {
+  --color-paper: #1d1b1a;
+  --color-paper-2: #282523;
+  --color-rule: #3d3835;
+  --color-ink: #f4ece8;
+  --color-ink-2: #a8a09a;
+  --color-teal: #4fc3cc;
+  --color-teal-ink: #4fc3cc;
+  --color-claret: #ff7aa2;
+  --color-r1: #4fc3cc;
+  --color-r2: #2c7f87;
+  --color-r3: #6b6560;
+  --color-r4: #a3485f;
+  --color-r5: #ff7aa2;
+  color-scheme: dark;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+.num { font-variant-numeric: tabular-nums; }
+.rule-top { border-top: 4px solid var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+@keyframes shimmer { 0% { opacity: .55 } 50% { opacity: .9 } 100% { opacity: .55 } }
+.skeleton { background: var(--color-rule); animation: shimmer 1.4s ease-in-out infinite; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
